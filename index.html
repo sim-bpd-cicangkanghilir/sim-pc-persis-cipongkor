@@ -730,3 +730,102 @@ function pasangUlang(judul){
 setInterval(pasang,500);
 })();
 </script>
+
+<script>
+(function(){
+function pisah(){
+ var tombol=[].slice.call(document.querySelectorAll('button,a,li,div'));
+ var wakaf=null,zakat=null;
+ tombol.forEach(function(e){
+  if(e.children.length>3)return;
+  var t=(e.textContent||'').trim().toLowerCase();
+  if(!wakaf&&t.indexOf('wakaf')>-1&&t.length<50)wakaf=e;
+  if(!zakat&&t.indexOf('zakat')>-1&&t.indexOf('wakaf')<0&&t.length<50)zakat=e;
+ });
+ if(!wakaf||!zakat)return;
+ if(!wakaf.dataset.pisah){
+  var wakafBaru=wakaf.cloneNode(true);
+  wakafBaru.dataset.pisah='1';
+  wakafBaru.dataset.gabung='1';
+  wakaf.parentNode.replaceChild(wakafBaru,wakaf);
+  wakaf=wakafBaru;
+ }
+ wakaf.innerHTML=wakaf.innerHTML
+  .replace(/\s*&amp;\s*Perzakatan/i,'')
+  .replace(/\s*&\s*Perzakatan/i,'');
+ zakat.style.display='';
+ if(zakat.innerHTML.toLowerCase().indexOf('13.')<0){
+  if(/\d+\s*\./.test(zakat.innerHTML)){
+   zakat.innerHTML=zakat.innerHTML.replace(/\d+\s*\./,'13.');
+  }else{
+   zakat.innerHTML='13. '+zakat.innerHTML;
+  }
+ }
+}
+function angka(t){
+ t=String(t||'').replace(/rp/gi,'').trim();
+ var minus=t.indexOf('-')===0;
+ t=t.replace(/[^\d]/g,'');
+ var n=parseInt(t||'0',10);
+ return minus?-n:n;
+}
+function rupiah(n){
+ return 'Rp '+(n<0?'-':'')+Math.abs(n).toLocaleString('id-ID');
+}
+function hitung(){
+ var w=document.querySelector('#crudPage');
+ if(!w)return;
+ var h2=w.querySelector('h2');
+ var tabel=w.querySelector('table');
+ if(!h2||!tabel)return;
+ var judul=h2.textContent.toLowerCase();
+ if(!/bendahara|kas|keuangan|infak|zakat|wakaf|anggaran|pemasukan|pengeluaran|iuran|dana/.test(judul))return;
+ var kepala=[].slice.call(tabel.querySelectorAll('tr:first-child th'));
+ if(!kepala.length)return;
+ var kolom=[];
+ kepala.forEach(function(th,i){
+  var t=th.textContent.toLowerCase();
+  if(/jumlah|nominal|masuk|keluar|saldo|infak|zakat|wakaf|uang|total|debet|kredit|penerimaan|pembayaran/.test(t)){
+   kolom.push({i:i,nama:th.textContent.trim(),total:0});
+  }
+ });
+ if(!kolom.length)return;
+ var baris=[].slice.call(tabel.querySelectorAll('tr')).slice(1);
+ baris.forEach(function(tr){
+  kolom.forEach(function(k){
+   var td=tr.children[k.i];
+   if(!td)return;
+   var input=td.querySelector('input,textarea');
+   k.total+=angka(input?input.value:td.textContent);
+  });
+ });
+ var masuk=0,keluar=0,adaMasuk=false,adaKeluar=false;
+ kolom.forEach(function(k){
+  var t=k.nama.toLowerCase();
+  if(/masuk|debet|penerimaan/.test(t)){masuk+=k.total;adaMasuk=true}
+  if(/keluar|kredit/.test(t)){keluar+=k.total;adaKeluar=true}
+ });
+ var isi='<div style="font-size:17px;font-weight:bold;color:#0b6b3a;margin-bottom:8px">🧮 Hasil Jumlah Otomatis</div>';
+ kolom.forEach(function(k){
+  isi+='<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #e3e8e3">'
+      +'<span>Total '+k.nama+'</span><b>'+rupiah(k.total)+'</b></div>';
+ });
+ if(adaMasuk&&adaKeluar){
+  isi+='<div style="display:flex;justify-content:space-between;padding:10px 0 2px;font-size:17px">'
+      +'<span><b>Selisih / Saldo</b></span><b style="color:#0b6b3a">'+rupiah(masuk-keluar)+'</b></div>';
+ }
+ var kotak=w.querySelector('#totalBendahara');
+ if(!kotak){
+  kotak=document.createElement('div');
+  kotak.id='totalBendahara';
+  kotak.style.cssText='background:#eef6f0;border:2px solid #c9a227;border-radius:12px;padding:14px 16px;margin:16px 0;font-family:sans-serif;color:#123';
+  tabel.parentNode.insertBefore(kotak,tabel.nextSibling);
+ }
+ if(kotak.innerHTML!==isi)kotak.innerHTML=isi;
+}
+setInterval(pisah,400);
+setInterval(hitung,600);
+document.addEventListener('input',function(){setTimeout(hitung,100)});
+document.addEventListener('change',function(){setTimeout(hitung,100)});
+})();
+</script>
