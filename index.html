@@ -260,3 +260,78 @@ document.querySelectorAll('link[rel*="icon"]').forEach(function(l){l.href='icon.
 if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})})}
 if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})})}
 </script>
+
+<script>
+(function(){
+var M=[
+['Dashboard',[]],
+['1. Anggota',['Daftar Anggota','Pimpinan Ranting','PJ']],
+['2. Struktur Organisasi',['Tasykil PC','Bagan Kepengurusan']],
+['3. Sekretaris',['Arsip','Surat Masuk Keluar','Notulen','Agenda']],
+['4. Bendahara',['Keuangan','Infak Bulanan / Iuran Wajib Anggota']],
+['5. Bid. Dakwah',['Kegiatan Pengajian','Jadwal Khotib','Mubalig','Tabligh']],
+['6. Bid. Pendidikan',['Madrasah','TPA','Kaderisasi','Pelatihan']],
+['7. Bid. Sosial',['Bantuan Sosial','Santunan','Kemanusiaan']],
+['8. Bid. Perwakafan dan Zakat',['Tanah Wakaf','Masjid','Zakat','Mustahik','Penyaluran']],
+['9. Bid. Ekonomi',['Usaha Jamiyyah','Koperasi','Bantuan Modal']],
+['10. Bid. PPJ dan SDI',['Pengembangan Jamaah','PJ Baru','Pembinaan Kader']],
+['11. Bid. Bimhajum',['Calon Jamaah Haji Umrah','Manasik']],
+['12. Bid. Infokom',['Pengumuman','Dokumentasi','Publikasi']],
+['Pengaturan',[]]];
+var P={'Dashboard':'dashboard','Daftar Anggota':'anggota','Pimpinan Ranting':'ranting','Tasykil PC':'tasykil','Arsip':'arsip','Keuangan':'keuangan','Kegiatan Pengajian':'kegiatan','Pengaturan':'pengaturan'};
+function go(n){
+ if(n.indexOf('Infak Bulanan')===0){infak();return}
+ var id=P[n];
+ if(id&&typeof showPage==='function'){showPage(id);return}
+ if(id&&typeof navigate==='function'){navigate(id);return}
+ alert('Halaman '+n+'\n\nSiap diisi, Bapak. Datanya menyusul.');
+}
+function infak(){
+ var d=[];try{d=JSON.parse(localStorage.getItem('infakIuran')||'[]')}catch(e){}
+ var h='<div style="position:fixed;inset:0;background:#f4f6f4;z-index:9999;overflow:auto;padding:16px;font-family:sans-serif">';
+ h+='<button onclick="this.parentNode.remove()" style="background:#0b6b3a;color:#fff;border:0;padding:10px 16px;border-radius:8px">← Kembali</button>';
+ h+='<h2 style="color:#0b6b3a">Infak Bulanan / Iuran Wajib Anggota</h2>';
+ h+='<button id="tambahInfak" style="background:#c9a227;color:#fff;border:0;padding:10px 16px;border-radius:8px;margin-bottom:12px">+ Tambah Baris</button>';
+ h+='<div style="overflow:auto;background:#fff;border-radius:10px"><table border="1" cellspacing="0" cellpadding="8" style="border-collapse:collapse;width:100%">';
+ h+='<tr style="background:#0b6b3a;color:#fff"><th>No</th><th>Nama Anggota</th><th>Bulan</th><th>Iuran Wajib (Rp)</th><th>Infak (Rp)</th><th>Jumlah (Rp)</th></tr>';
+ var tot=0;
+ d.forEach(function(r,i){var j=(+r.iuran||0)+(+r.infak||0);tot+=j;
+  h+='<tr><td>'+(i+1)+'</td><td>'+r.nama+'</td><td>'+r.bulan+'</td><td align="right">'+(+r.iuran||0).toLocaleString('id-ID')+'</td><td align="right">'+(+r.infak||0).toLocaleString('id-ID')+'</td><td align="right">'+j.toLocaleString('id-ID')+'</td></tr>'});
+ h+='<tr style="font-weight:bold;background:#e8f3ec"><td colspan="5">TOTAL</td><td align="right">'+tot.toLocaleString('id-ID')+'</td></tr>';
+ h+='</table></div></div>';
+ var w=document.createElement('div');w.innerHTML=h;document.body.appendChild(w.firstChild);
+ document.getElementById('tambahInfak').onclick=function(){
+  var nama=prompt('Nama anggota:');if(!nama)return;
+  var bulan=prompt('Bulan (contoh: Januari 2027):','');if(bulan===null)return;
+  var iuran=prompt('Iuran wajib (Rp):','0');if(iuran===null)return;
+  var inf=prompt('Infak (Rp):','0');if(inf===null)return;
+  d.push({nama:nama,bulan:bulan,iuran:iuran.replace(/\D/g,''),infak:inf.replace(/\D/g,'')});
+  localStorage.setItem('infakIuran',JSON.stringify(d));
+  document.querySelector('div[style*="z-index:9999"]').remove();infak();
+ };
+}
+function build(){
+ var side=document.querySelector('aside,nav,.sidebar,#sidebar');
+ if(!side)return false;
+ var box=document.createElement('div');
+ box.style.cssText='padding:10px;font-family:sans-serif';
+ M.forEach(function(m){
+  var b=document.createElement('button');
+  b.textContent=m[0]+(m[1].length?' ▾':'');
+  b.style.cssText='display:block;width:100%;text-align:left;background:transparent;border:0;padding:11px 10px;font-size:15px;font-weight:bold;color:#123;cursor:pointer;border-radius:8px';
+  var sub=document.createElement('div');sub.style.display='none';sub.style.paddingLeft='14px';
+  m[1].forEach(function(s){
+   var sb=document.createElement('button');sb.textContent=s;
+   sb.style.cssText='display:block;width:100%;text-align:left;background:transparent;border:0;padding:8px 10px;font-size:14px;color:#345;cursor:pointer;border-radius:8px';
+   sb.onclick=function(){go(s)};sub.appendChild(sb);
+  });
+  b.onclick=function(){if(m[1].length){sub.style.display=sub.style.display==='none'?'block':'none'}else{go(m[0])}};
+  box.appendChild(b);box.appendChild(sub);
+ });
+ side.querySelectorAll('a,button,ul').forEach(function(e){e.style.display='none'});
+ side.appendChild(box);
+ return true;
+}
+if(!build()){var t=setInterval(function(){if(build())clearInterval(t)},500)}
+})();
+</script>
