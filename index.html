@@ -335,3 +335,13 @@ function build(){
 if(!build()){var t=setInterval(function(){if(build())clearInterval(t)},500)}
 })();
 </script>
+
+<script>
+setInterval(function(){
+var side=document.querySelector('aside,nav,.sidebar,#sidebar');
+if(!side)return;
+side.querySelectorAll('button').forEach(function(b){
+b.style.color=b.textContent.match(/^\d+\.|Dashboard|Pengaturan/)?'#ffffff':'#ffe9a8';
+});
+},800);
+</script>
