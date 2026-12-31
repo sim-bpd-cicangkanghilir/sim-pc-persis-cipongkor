@@ -829,3 +829,36 @@ document.addEventListener('input',function(){setTimeout(hitung,100)});
 document.addEventListener('change',function(){setTimeout(hitung,100)});
 })();
 </script>
+
+<script>
+(function(){
+function buatMenu13(){
+ var semua=[].slice.call(document.querySelectorAll('button,a,li,div'));
+ var asal=null,pengaturan=null;
+ semua.forEach(function(e){
+  if(e.children.length>3)return;
+  var t=(e.textContent||'').trim();
+  if(!asal&&/Perwakafan dan Zakat/i.test(t)&&t.length<50)asal=e;
+  if(!pengaturan&&t==='Pengaturan')pengaturan=e;
+ });
+ if(!asal)return;
+ asal.innerHTML=asal.innerHTML.replace(/Perwakafan dan Zakat/i,'Perwakafan');
+ if(document.getElementById('menu13Perzakatan'))return;
+ var baru=asal.cloneNode(true);
+ baru.id='menu13Perzakatan';
+ baru.innerHTML=baru.innerHTML
+  .replace(/8\s*\./,'13.')
+  .replace(/Perwakafan/i,'Perzakatan');
+ baru.onclick=function(ev){
+  ev.preventDefault();
+  asal.click();
+ };
+ if(pengaturan&&pengaturan.parentNode===asal.parentNode){
+  asal.parentNode.insertBefore(baru,pengaturan);
+ }else{
+  asal.parentNode.appendChild(baru);
+ }
+}
+setInterval(buatMenu13,500);
+})();
+</script>
