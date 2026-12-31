@@ -4,59 +4,81 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SIM-PC PERSIS CIPONGKOR</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#064e3b">
+<link rel="icon" href="icon.svg">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#eef5f0;color:#173}
-header{background:linear-gradient(135deg,#064e3b,#0a7a55);color:#fff;padding:16px;text-align:center;position:relative}
-.kiri{position:absolute;left:14px;top:12px;font-size:42px}
-.kanan{position:absolute;right:14px;top:10px;font-size:42px;color:#ffd83d;text-shadow:2px 2px 0 #0a7a55}
-h1{margin:2px 58px;font-size:clamp(23px,5vw,42px);color:#fff;text-shadow:2px 2px 0 #b8860b,4px 4px 6px #0008}
-.sub{color:#ffe9a8;font-weight:bold;font-size:14px}
-#tgl{font-size:13px;margin-top:6px}
-nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 6px #0002}
-nav button{border:0;background:#e3f2e8;padding:8px 11px;border-radius:20px;cursor:pointer;font-weight:bold;color:#064e3b;font-size:13px}
-nav button.aktif{background:#0a7a55;color:#fff}
-main{padding:14px;max-width:1150px;margin:auto}
-.kartu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.kotak{border-radius:16px;padding:16px;color:#fff;box-shadow:0 3px 9px #0003;text-align:center}
-.kotak .ikon{font-size:34px}
-.kotak b{font-size:30px;display:block;margin:4px 0}
-.hijau{background:linear-gradient(135deg,#0a7a55,#35b57f)}
-.biru{background:linear-gradient(135deg,#1565c0,#42a5f5)}
-.ungu{background:linear-gradient(135deg,#6a1b9a,#ab47bc)}
-.oranye{background:linear-gradient(135deg,#e65100,#fb8c00)}
-.merah{background:linear-gradient(135deg,#b71c1c,#ef5350)}
-.emas{background:linear-gradient(135deg,#8d6e00,#f9a825)}
-.panel{background:#fff;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 8px #0002}
-.agenda{display:flex;gap:12px;align-items:center;border-bottom:1px solid #e0eee5;padding:10px 2px}
-.tglbox{background:#e3f2e8;border-radius:12px;padding:8px 10px;text-align:center;min-width:64px;color:#064e3b}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f7f3;color:#173}
+#sisi{position:fixed;left:0;top:0;bottom:0;width:215px;background:linear-gradient(180deg,#043d2c,#0a6b4a);color:#fff;padding:16px 12px;overflow-y:auto}
+#sisi .logo{text-align:center;font-size:54px;color:#ffd83d;text-shadow:2px 2px 0 #b8860b}
+#sisi .nama{text-align:center;font-weight:bold;letter-spacing:2px;margin-bottom:16px}
+#sisi button{display:block;width:100%;text-align:left;background:none;border:0;color:#eafff3;padding:10px 12px;border-radius:12px;cursor:pointer;font-size:14px;margin:2px 0}
+#sisi button.aktif{background:linear-gradient(90deg,#f9d976,#c99612);color:#043d2c;font-weight:bold}
+#sisi button:hover{background:#ffffff22}
+.kaligrafi{border:1px solid #ffd83d88;border-radius:14px;padding:12px;text-align:center;margin-top:18px;font-size:13px}
+.kaligrafi .arab{font-size:26px;color:#ffe9a8}
+#utama{margin-left:215px;padding:14px 18px}
+#atas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#fff;border-radius:14px;padding:10px 16px;box-shadow:0 2px 8px #0001}
+#cari{flex:1;min-width:200px;padding:10px 14px;border:1px solid #cfe3d6;border-radius:24px}
+.admin{display:flex;align-items:center;gap:8px;font-size:13px}
+.lingkaran{background:#0a7a55;color:#fff;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-weight:bold}
+#hero{margin-top:14px;border-radius:22px;padding:34px 22px;color:#fff;text-align:center;position:relative;overflow:hidden;background:radial-gradient(circle at 85% 15%,#ffd83d55,transparent 35%),linear-gradient(135deg,#043d2c,#0a7a55 60%,#043d2c);box-shadow:0 6px 18px #0003}
+#hero .masjid{position:absolute;left:18px;top:14px;font-size:74px}
+#hero .matahari{position:absolute;right:18px;top:10px;font-size:84px;color:#ffd83d;text-shadow:3px 3px 0 #b8860b}
+#hero h1{margin:0;font-size:clamp(38px,7vw,76px);line-height:1.02;color:#fff3c4;text-shadow:3px 3px 0 #b8860b,6px 6px 10px #0009}
+#hero .sub{display:inline-block;margin-top:16px;border:2px solid #ffd83d;border-radius:16px;padding:10px 20px;font-weight:bold;background:#043d2c99}
+#hero .sub span{color:#ffd83d}
+#hero .lokasi{margin-top:14px;font-size:14px}
+.tombolHero{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tombolHero button{border-radius:24px;padding:11px 22px;font-weight:bold;cursor:pointer;border:2px solid #ffd83d}
+.emasBtn{background:linear-gradient(90deg,#f9d976,#c99612);color:#043d2c}
+.garisBtn{background:transparent;color:#fff}
+.kartu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.kotak{background:#fff;border-radius:18px;padding:18px;box-shadow:0 3px 10px #0002;display:flex;gap:14px;align-items:center}
+.bulat{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;flex:none}
+.hijau{background:#0a7a55}.emas{background:#c99612}.toska{background:#00838f}.gelap{background:#064e3b}
+.kotak b{font-size:32px;color:#064e3b;display:block}
+.naik{background:#e3f2e8;color:#0a7a55;border-radius:12px;padding:2px 8px;font-size:12px;font-weight:bold}
+.bawah{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-top:14px}
+.panel{background:#fff;border-radius:18px;padding:18px;box-shadow:0 3px 10px #0002}
+.agenda{display:flex;gap:12px;align-items:center;border-bottom:1px solid #e0eee5;padding:11px 2px}
+.tglbox{border-radius:12px;padding:8px 10px;text-align:center;min-width:62px;color:#fff;font-weight:bold}
 .tglbox b{font-size:22px;display:block}
-.menuGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.menuGrid button{background:#fff;border:1px solid #d7ead e;border:1px solid #d7eade;border-radius:16px;padding:16px 8px;cursor:pointer;font-weight:bold;color:#064e3b;box-shadow:0 2px 6px #0001}
-.menuGrid .ikon{font-size:34px;display:block;margin-bottom:6px}
+.donat{width:190px;height:190px;border-radius:50%;margin:14px auto;display:flex;align-items:center;justify-content:center}
+.donat .tengah{background:#fff;width:118px;height:118px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donat .tengah b{font-size:28px;color:#064e3b}
 table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
 th,td{border:1px solid #cfe3d6;padding:7px;text-align:left;vertical-align:top}
 th{background:#064e3b;color:#fff}
 input{width:100%;padding:8px;border:1px solid #bcd;border-radius:8px;margin:3px 0}
-.form{background:#fff;padding:14px;border-radius:16px;margin:12px 0;box-shadow:0 2px 8px #0002}
+.form{background:#fff;padding:16px;border-radius:18px;margin:14px 0;box-shadow:0 2px 8px #0002}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
 .btn{background:#0a7a55;color:#fff;border:0;padding:10px 18px;border-radius:10px;cursor:pointer;font-weight:bold}
 .hapus{background:#c0392b;color:#fff;border:0;border-radius:8px;padding:5px 9px;cursor:pointer}
 .gulir{overflow-x:auto;border-radius:12px}
 footer{text-align:center;padding:18px;color:#567;font-size:13px}
-@media print{nav,.form,.hapus,.menuGrid{display:none}}
+@media(max-width:760px){#sisi{position:static;width:auto}#utama{margin-left:0}.bawah{grid-template-columns:1fr}#hero .masjid{font-size:42px}#hero .matahari{font-size:48px}}
+@media print{#sisi,.form,.hapus,#atas{display:none}#utama{margin:0}}
 </style>
 </head>
 <body>
-<header>
-<div class="kiri">🕌</div><div class="kanan">★</div>
-<h1>SIM-PC PERSIS CIPONGKOR</h1>
-<div class="sub">Sistem Informasi Manajemen Pimpinan Cabang Persatuan Islam Kecamatan Cipongkor</div>
+<aside id="sisi">
+<div class="logo">☀️</div>
+<div class="nama">PERSIS<br><small>CIPONGKOR</small></div>
+<div id="menu"></div>
+<div class="kaligrafi"><div class="arab">وَالْحَمْدُ لِلَّٰهِ</div>Jazakumullah Khairan atas dedikasi dan khidmatnya untuk Persatuan Islam.</div>
+</aside>
+<div id="utama">
+<div id="atas">
+<input id="cari" placeholder="🔍 Cari data, kegiatan, arsip..." onkeydown="if(event.key=='Enter')cariData()">
 <div id="tgl"></div>
-</header>
-<nav id="menu"></nav>
+<div>🔔</div>
+<div class="admin"><div><b>Admin PC</b><br><small>Pimpinan Cabang Cipongkor</small></div><div class="lingkaran">PC</div></div>
+</div>
 <main id="isi"></main>
-<footer>SIM-PC PERSIS Cipongkor © 2026 - Data tersimpan di perangkat ini - Cadangkan berkala</footer>
+<footer>🕌 © 2026 SIM-PC PERSIS Cipongkor • Sistem Informasi Manajemen Pimpinan Cabang Persatuan Islam Kecamatan Cipongkor</footer>
+</div>
 <script>
 var MODUL={
 "Dashboard":null,
@@ -77,7 +99,7 @@ var MODUL={
 "Surat dan Arsip":["Tanggal","Nomor Surat","Perihal","Dari/Kepada","Jenis","Tempat Simpan","Keterangan"]
 };
 var IKON={"Dashboard":"🏠","Tasykil PC":"👥","Bidang Garapan":"🧩","PJ":"🏡","PR":"🏘️","Bagian Otonom":"🌿","Anggota":"🪪","Keuangan":"💰","Masjid":"🕌","Ustadz":"🎙️","Jadwal Jumat":"🗓️","Pengajian Mingguan":"📖","Pengajian Bulanan":"📚","Tabligh Akbar":"📢","Wakaf dan Aset":"🏛️","Surat dan Arsip":"✉️"};
-document.getElementById("tgl").textContent="📅 "+new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+"   🔔";
+document.getElementById("tgl").textContent="📅 "+new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 var db=null;
 try{db=JSON.parse(localStorage.getItem("simpc"))}catch(e){}
 if(!db){db={};for(var k in MODUL)db[k]=[];
@@ -88,32 +110,44 @@ db["Bagian Otonom"]=[["PC Persistri","","","","","",""],["PC Pemuda PERSIS","","
 simpan();}
 function simpan(){localStorage.setItem("simpc",JSON.stringify(db))}
 var aktif="Dashboard";
-function menu(){var h="";for(var k in MODUL){h+='<button class="'+(k==aktif?"aktif":"")+'" onclick="buka(this.textContent)">'+k+"</button>"}document.getElementById("menu").innerHTML=h}
+function menu(){var h="";for(var k in MODUL){h+='<button class="'+(k==aktif?"aktif":"")+'" onclick="buka(\''+k+'\')">'+IKON[k]+" "+k+"</button>"}document.getElementById("menu").innerHTML=h}
 function buka(k){aktif=k;menu();tampil();window.scrollTo(0,0)}
 function angka(v){return parseInt(String(v).replace(/[^0-9]/g,""))||0}
+function cariData(){
+var q=document.getElementById("cari").value.toLowerCase();if(!q)return;
+for(var k in MODUL){if(k=="Dashboard")continue;
+for(var i=0;i<db[k].length;i++){if(db[k][i].join(" ").toLowerCase().indexOf(q)>-1){buka(k);return}}}
+alert("Data tidak ditemukan: "+q);
+}
 function tampil(){
 var isi=document.getElementById("isi");
 if(aktif=="Dashboard"){
 var saldo=0;db["Keuangan"].forEach(function(r){saldo+=angka(r[3])-angka(r[4])});
-var h='<div class="kartu">'
-+'<div class="kotak hijau"><div class="ikon">🪪</div><b>'+db["Anggota"].length+'</b>Anggota</div>'
-+'<div class="kotak biru"><div class="ikon">🏡</div><b>'+db["PJ"].length+'</b>PJ</div>'
-+'<div class="kotak ungu"><div class="ikon">🏘️</div><b>'+db["PR"].length+'</b>PR</div>'
-+'<div class="kotak oranye"><div class="ikon">🕌</div><b>'+db["Masjid"].length+'</b>Masjid</div>'
-+'<div class="kotak merah"><div class="ikon">🎙️</div><b>'+db["Ustadz"].length+'</b>Ustadz</div>'
-+'<div class="kotak emas"><div class="ikon">💰</div><b>Rp '+saldo.toLocaleString("id-ID")+'</b>Saldo Kas</div></div>';
-h+='<div class="panel"><h3>📌 Agenda Terdekat</h3>';
-var agenda=[];
-db["Jadwal Jumat"].slice(-3).forEach(function(r){agenda.push(["JUM",r[2]||"-","Khutbah Jumat - "+(r[0]||""),"Khotib: "+(r[3]||"-")+" | Cadangan: "+(r[4]||"-")])});
-db["Tabligh Akbar"].slice(-3).forEach(function(r){agenda.push(["TAB",r[1]||"-",r[0]||"Tabligh Akbar",(r[3]||"")+" | Ustadz: "+(r[4]||"-")+" | "+(r[7]||"")])});
-db["Pengajian Mingguan"].slice(-3).forEach(function(r){agenda.push([r[1]||"-",r[2]||"-",r[0]||"Pengajian Mingguan",(r[4]||"")+" | Mubalig: "+(r[5]||"-")])});
+var kegiatan=db["Jadwal Jumat"].length+db["Pengajian Mingguan"].length+db["Pengajian Bulanan"].length+db["Tabligh Akbar"].length;
+var h='<section id="hero"><div class="masjid">🕌</div><div class="matahari">☀️</div>'
++"<h1>SIM-PC<br>PERSIS CIPONGKOR</h1>"
++'<div class="sub">Sistem Informasi Manajemen Pimpinan Cabang<br><span>Persatuan Islam</span> Kecamatan Cipongkor</div>'
++'<div class="lokasi">📍 Kecamatan Cipongkor, Kab. Bandung Barat<br><b>Berilmu • Beramal • Berakhlak</b></div>'
++'<div class="tombolHero"><button class="emasBtn" onclick="buka(\'Anggota\')">Mulai Kelola Data →</button>'
++'<button class="garisBtn" onclick="alert(\'Pilih menu di sebelah kiri, isi formulir, lalu klik Simpan. Data tersimpan di perangkat ini.\')">📘 Panduan Penggunaan</button></div></section>';
+h+='<div class="kartu">'
++'<div class="kotak"><div class="bulat hijau">👥</div><div><b>'+db["Anggota"].length+'</b>Total Anggota<br><span class="naik">▲ PJ: '+db["PJ"].length+'</span></div></div>'
++'<div class="kotak"><div class="bulat emas">🏘️</div><div><b>'+db["PR"].length+'</b>Pimpinan Ranting<br><span class="naik">▲ Masjid: '+db["Masjid"].length+'</span></div></div>'
++'<div class="kotak"><div class="bulat toska">🗓️</div><div><b>'+kegiatan+'</b>Kegiatan Terjadwal<br><span class="naik">▲ Ustadz: '+db["Ustadz"].length+'</span></div></div>'
++'<div class="kotak"><div class="bulat gelap">✉️</div><div><b>'+db["Surat dan Arsip"].length+'</b>Arsip &amp; Surat<br><span class="naik">💰 Rp '+saldo.toLocaleString("id-ID")+'</span></div></div></div>';
+h+='<div class="bawah"><div class="panel"><h3>Agenda Terdekat</h3>';
+var agenda=[],warna=["#0a7a55","#c99612","#00838f"];
+db["Jadwal Jumat"].slice(-3).forEach(function(r){agenda.push([r[2]||"-","JUM","Khutbah Jumat - "+(r[0]||""),"Khotib: "+(r[3]||"-")+" | Cadangan: "+(r[4]||"-")])});
+db["Tabligh Akbar"].slice(-3).forEach(function(r){agenda.push([r[1]||"-","TAB",r[0]||"Tabligh Akbar",(r[3]||"")+" | Ustadz: "+(r[4]||"-")+" | "+(r[7]||"")])});
+db["Pengajian Mingguan"].slice(-3).forEach(function(r){agenda.push([r[2]||"-",r[1]||"-",r[0]||"Pengajian Mingguan",(r[4]||"")+" | Mubalig: "+(r[5]||"-")])});
 if(agenda.length==0)h+="<p>Belum ada agenda. Isi Jadwal Jumat, Pengajian, atau Tabligh Akbar, nanti tampil di sini.</p>";
-agenda.forEach(function(a){h+='<div class="agenda"><div class="tglbox"><b>'+a[0]+'</b>'+a[1]+'</div><div><b>'+a[2]+'</b><br><small>'+a[3]+"</small></div></div>"});
-h+="</div>";
-h+='<div class="panel"><h3>🧭 Menu Utama</h3><div class="menuGrid">';
-for(var k in MODUL){if(k!="Dashboard")h+='<button onclick="buka(\''+k+'\')"><span class="ikon">'+IKON[k]+"</span>"+k+"</button>"}
-h+="</div></div>";
-h+='<div class="panel"><button class="btn" onclick="cadang()">⬇️ Unduh Cadangan Data</button> <button class="btn" onclick="window.print()">🖨️ Cetak Dashboard</button></div>';
+agenda.forEach(function(a,i){h+='<div class="agenda"><div class="tglbox" style="background:'+warna[i%3]+'"><b>'+a[0]+'</b>'+a[1]+'</div><div><b>'+a[2]+'</b><br><small>'+a[3]+"</small></div></div>"});
+h+='</div><div class="panel"><h3>Statistik Anggota</h3><small>🟢 Anggota &nbsp; 🟡 PJ dan PR</small>';
+var total=db["Anggota"].length,pjpr=db["PJ"].length+db["PR"].length;
+var persen=(total+pjpr)>0?Math.round(total/(total+pjpr)*100):0;
+h+='<div class="donat" style="background:conic-gradient(#0a7a55 0 '+persen+'%,#f9a825 '+persen+'% 100%)"><div class="tengah"><b>'+total+'</b><small>Total Anggota</small></div></div>';
+h+='<p style="text-align:center"><b>'+persen+'%</b> Anggota &nbsp; <b>'+(100-persen)+'%</b> PJ/PR</p></div></div>';
+h+='<div class="panel" style="margin-top:12px"><button class="btn" onclick="cadang()">⬇️ Unduh Cadangan Data</button> <button class="btn" onclick="window.print()">🖨️ Cetak Dashboard</button></div>';
 isi.innerHTML=h;return;}
 var kolom=MODUL[aktif],data=db[aktif],h="<h2>"+IKON[aktif]+" "+aktif+"</h2>";
 h+='<div class="form"><h3>Tambah Data</h3><div class="grid">';
@@ -139,10 +173,11 @@ db[aktif].push(r);simpan();tampil();
 function hapus(i){if(confirm("Hapus data ini?")){db[aktif].splice(i,1);simpan();tampil()}}
 function cadang(){
 var a=document.createElement("a");
-a.href="data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(db));
+a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:"application/json"}));
 a.download="cadangan-sim-pc-persis-cipongkor.json";a.click();
 }
 menu();tampil();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}
 </script>
 </body>
 </html>
