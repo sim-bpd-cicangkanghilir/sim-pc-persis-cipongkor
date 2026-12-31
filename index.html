@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIM-PC PERSIS CIPONGKOR</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#eef5f0;color:#173}
+header{background:linear-gradient(135deg,#064e3b,#0a7a55);color:#fff;padding:18px;text-align:center;position:relative}
+.kiri{position:absolute;left:14px;top:10px;font-size:44px}
+.kanan{position:absolute;right:14px;top:8px;font-size:44px;color:#ffd83d;text-shadow:2px 2px 0 #0a7a55}
+h1{margin:4px 60px;font-size:clamp(24px,5vw,44px);color:#fff;text-shadow:2px 2px 0 #b8860b,4px 4px 6px #0008}
+.sub{color:#ffe9a8;font-weight:bold}
+#tgl{font-size:13px;margin-top:6px}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:#fff;position:sticky;top:0;box-shadow:0 2px 6px #0002}
+nav button{border:0;background:#e3f2e8;padding:9px 12px;border-radius:20px;cursor:pointer;font-weight:bold;color:#064e3b}
+nav button.aktif{background:#0a7a55;color:#fff}
+main{padding:14px;max-width:1150px;margin:auto}
+.kartu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kotak{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 8px #0002;text-align:center}
+.kotak b{font-size:30px;color:#0a7a55;display:block}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+th,td{border:1px solid #cfe3d6;padding:7px;text-align:left;vertical-align:top}
+th{background:#064e3b;color:#fff}
+input{width:100%;box-sizing:border-box;padding:8px;border:1px solid #bcd;border-radius:8px;margin:3px 0}
+.form{background:#fff;padding:14px;border-radius:14px;margin:12px 0;box-shadow:0 2px 8px #0002}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.btn{background:#0a7a55;color:#fff;border:0;padding:10px 18px;border-radius:10px;cursor:pointer;font-weight:bold}
+.hapus{background:#c0392b;color:#fff;border:0;border-radius:8px;padding:5px 9px;cursor:pointer}
+.gulir{overflow-x:auto;border-radius:12px}
+footer{text-align:center;padding:18px;color:#567;font-size:13px}
+@media print{nav,.form,.hapus{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="kiri">🕌</div><div class="kanan">★</div>
+<h1>SIM-PC PERSIS CIPONGKOR</h1>
+<div class="sub">Sistem Informasi Manajemen Pimpinan Cabang Persatuan Islam Kecamatan Cipongkor</div>
+<div id="tgl"></div>
+</header>
+<nav id="menu"></nav>
+<main id="isi"></main>
+<footer>SIM-PC PERSIS Cipongkor - Data tersimpan di perangkat ini - Cadangkan berkala</footer>
+<script>
+var MODUL={
+"Dashboard":null,
+"Tasykil PC":["Jabatan","Nama","Desa","No HP"],
+"Bidang Garapan":["Bidang","Ketua Bidang","Anggota","No HP"],
+"PJ":["Nama PJ","Kampung","Desa","Alamat Masjid/Sekretariat","Ketua PJ","Sekretaris","Bendahara","Jumlah Anggota","No HP Ketua"],
+"PR":["Nama PR","Desa","Alamat Sekretariat","Ketua PR","Sekretaris","Bendahara","Jumlah PJ Binaan","Jumlah Anggota","No HP Ketua"],
+"Bagian Otonom":["Bagian Otonom","Sudah/Belum Terbentuk","Ketua","Sekretaris","Bendahara","Jumlah Anggota","No HP Ketua"],
+"Anggota":["No KTA","Nama Lengkap","Jenis Anggota","PJ Asal","Kampung","Desa","Tanggal Lahir","Pekerjaan","No HP","Status"],
+"Keuangan":["Tanggal","Keterangan","Jenis","Pemasukan","Pengeluaran","Penanggung Jawab"],
+"Masjid":["Nama Masjid","Kampung","Desa","PJ Penanggung Jawab","DKM/Pengurus","No HP Pengurus","Keterangan"],
+"Ustadz":["Nama Ustadz","Asal PJ/Desa","No HP","Kesediaan","Masjid yang Biasa Diisi","Status","Keterangan"],
+"Jadwal Jumat":["Masjid","Bulan","Tanggal","Nama Khotib","Khotib Cadangan","Status","Keterangan"],
+"Pengajian Mingguan":["Nama Kegiatan","Hari","Waktu Mulai","Waktu Selesai","Tempat","Mubalig","Materi/Kitab","Penanggung Jawab","Keterangan"],
+"Pengajian Bulanan":["Nama Kegiatan","Minggu Ke-","Hari","Waktu Mulai","Waktu Selesai","Tempat","Mubalig","Materi/Kitab","Penanggung Jawab","Keterangan"],
+"Tabligh Akbar":["Nama Acara","Tanggal Rencana","Hari/Jam","Tempat","Ustadz yang Direncanakan","Asal Ustadz","No HP Penghubung","Status Konfirmasi","Ustadz Cadangan","Panitia","Anggaran","Keterangan"],
+"Wakaf dan Aset":["Nama Aset","Jenis","Kampung/Desa","Luas/Jumlah","No Sertifikat","Atas Nama","Penanggung Jawab","Kondisi","Keterangan"],
+"Surat dan Arsip":["Tanggal","Nomor Surat","Perihal","Dari/Kepada","Jenis","Tempat Simpan","Keterangan"]
+};
+document.getElementById("tgl").textContent=new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+var db=null;
+try{db=JSON.parse(localStorage.getItem("simpc"))}catch(e){}
+if(!db){db={};for(var k in MODUL)db[k]=[];
+db["Masjid"]=[["Masjid At-Taqwa","Sempur Bajeg","Cicangkanghilir","","","",""]];
+var nama=["Ust. Ida","Ust. Jajang Nurjaman","Ust. Yayan Suryana","Ust. Aep Saepudin","Ust. Amir Hidayat","Ust. Cucu","Ust. Lili Somantri","Ust. Yahya Efendi","Ust. Momos Sujaji","Ust. Hendri","Ust. PD"];
+db["Ustadz"]=nama.map(function(n){return[n,"","","","","Aktif",""]});
+db["Bagian Otonom"]=[["PC Persistri","","","","","",""],["PC Pemuda PERSIS","","","","","",""],["PC Pemudi PERSIS","","","","","",""]];
+simpan();}
+function simpan(){localStorage.setItem("simpc",JSON.stringify(db))}
+var aktif="Dashboard";
+function menu(){var h="";for(var k in MODUL){h+='<button class="'+(k==aktif?"aktif":"")+'" onclick="buka(this.textContent)">'+k+"</button>"}document.getElementById("menu").innerHTML=h}
+function buka(k){aktif=k;menu();tampil()}
+function angka(v){return parseInt(String(v).replace(/[^0-9]/g,""))||0}
+function tampil(){
+var isi=document.getElementById("isi");
+if(aktif=="Dashboard"){
+var saldo=0;db["Keuangan"].forEach(function(r){saldo+=angka(r[3])-angka(r[4])});
+isi.innerHTML='<div class="kartu">'
++'<div class="kotak"><b>'+db["Anggota"].length+'</b>Anggota</div>'
++'<div class="kotak"><b>'+db["PJ"].length+'</b>PJ</div>'
++'<div class="kotak"><b>'+db["PR"].length+'</b>PR</div>'
++'<div class="kotak"><b>'+db["Masjid"].length+'</b>Masjid</div>'
++'<div class="kotak"><b>'+db["Ustadz"].length+'</b>Ustadz</div>'
++'<div class="kotak"><b>Rp '+saldo.toLocaleString("id-ID")+'</b>Saldo Kas</div></div>'
++'<div class="form"><h3>Selamat datang</h3><p>Pilih menu di atas untuk mengisi data. Kolom ustadz, masjid, PJ, dan PR bisa ditambah tanpa batas. Jadwal Jumat dilengkapi khotib cadangan dan baris penyesuaian.</p>'
++'<button class="btn" onclick="cadang()">Unduh Cadangan Data</button> '
++'<button class="btn" onclick="window.print()">Cetak Halaman Ini</button></div>';
+return;}
+var kolom=MODUL[aktif],data=db[aktif],h="<h2>"+aktif+"</h2>";
+h+='<div class="form"><h3>Tambah Data</h3><div class="grid">';
+kolom.forEach(function(c,i){h+="<label>"+c+'<input id="f'+i+'" placeholder="'+c+'"></label>'});
+h+='</div><br><button class="btn" onclick="tambah()">Simpan</button></div>';
+h+='<div class="gulir"><table><tr><th>No</th>';
+kolom.forEach(function(c){h+="<th>"+c+"</th>"});
+h+="<th>Aksi</th></tr>";
+if(data.length==0)h+='<tr><td colspan="'+(kolom.length+2)+'">Belum ada data, silakan isi formulir di atas.</td></tr>';
+data.forEach(function(r,i){h+="<tr><td>"+(i+1)+"</td>";r.forEach(function(v){h+="<td>"+(v||"")+"</td>"});h+='<td><button class="hapus" onclick="hapus('+i+')">Hapus</button></td></tr>'});
+h+='</table></div><br><button class="btn" onclick="window.print()">Cetak Tabel Ini</button>';
+isi.innerHTML=h;
+}
+function tambah(){
+var r=MODUL[aktif].map(function(c,i){return document.getElementById("f"+i).value.trim()});
+if(r.every(function(v){return !v})){alert("Isi dulu minimal satu kolom.");return}
+if(aktif=="Jadwal Jumat"&&r[3]&&r[2]){
+var bentrok=null;
+db[aktif].forEach(function(x){if(x[2]==r[2]&&x[3].toLowerCase()==r[3].toLowerCase()&&x[0]!=r[0])bentrok=x});
+if(bentrok&&!confirm("PERINGATAN: "+r[3]+" sudah terjadwal di "+bentrok[0]+" pada tanggal "+r[2]+". Tetap simpan?"))return;}
+db[aktif].push(r);simpan();tampil();
+}
+function hapus(i){if(confirm("Hapus data ini?")){db[aktif].splice(i,1);simpan();tampil()}}
+function cadang(){
+var a=document.createElement("a");
+a.href="data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(db));
+a.download="cadangan-sim-pc-persis-cipongkor.json";a.click();
+}
+menu();tampil();
+</script>
+</body>
+  </html>
+</html>
