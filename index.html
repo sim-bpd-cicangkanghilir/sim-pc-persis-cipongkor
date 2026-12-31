@@ -667,3 +667,66 @@ window.alert=function(pesan){
 };
 })();
 </script>
+
+<script>
+(function(){
+function kunci(judul,i){return 'foto_'+judul+'_'+i}
+function pasang(){
+ var w=document.querySelector('#crudPage[data-baru]');
+ if(!w||w.dataset.foto)return;
+ var h2=w.querySelector('h2');if(!h2)return;
+ var judul=h2.textContent.trim();
+ if(judul!=='Daftar Anggota'&&judul!=='Bagan Kepengurusan'&&judul!=='Tasykil PC')return;
+ w.dataset.foto='1';
+ w.querySelectorAll('th').forEach(function(th){
+  if(th.textContent.trim()==='No. Anggota')th.textContent='NIAT';
+ });
+ var tabel=w.querySelector('table');if(!tabel)return;
+ var baris=tabel.querySelectorAll('tr');
+ baris.forEach(function(tr,idx){
+  if(idx===0){
+   var th=document.createElement('th');th.textContent='Foto';
+   tr.insertBefore(th,tr.children[1]);
+   return;
+  }
+  var i=idx-1;
+  var td=document.createElement('td');
+  td.style.cssText='text-align:center;min-width:96px';
+  var tersimpan=localStorage.getItem(kunci(judul,i))||'';
+  td.innerHTML=(tersimpan
+    ?'<img src="'+tersimpan+'" style="width:80px;height:100px;object-fit:cover;border-radius:8px;border:2px solid #c9a227;display:block;margin:0 auto 6px">'
+    :'<div style="width:80px;height:100px;border:2px dashed #9db8a6;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#789;font-size:12px;margin:0 auto 6px">Belum ada foto</div>')
+   +'<label style="background:#0b6b3a;color:#fff;padding:7px 10px;border-radius:6px;font-size:13px;cursor:pointer;display:inline-block">📷 Unggah Foto'
+   +'<input type="file" accept="image/*" style="display:none"></label>';
+  tr.insertBefore(td,tr.children[1]);
+  td.querySelector('input[type=file]').onchange=function(){
+   var file=this.files[0];if(!file)return;
+   var img=new Image();
+   img.onload=function(){
+    var c=document.createElement('canvas');
+    var skala=Math.min(1,300/img.width);
+    c.width=img.width*skala;c.height=img.height*skala;
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    try{
+     localStorage.setItem(kunci(judul,i),c.toDataURL('image/jpeg',0.75));
+     alert('Foto tersimpan, Bapak. ✅');
+    }catch(e){alert('Fotonya terlalu besar, Bapak, coba foto lain.')}
+    delete w.dataset.foto;
+    var kembali=w.querySelector('#cBack');
+    pasangUlang(judul);
+   };
+   img.src=URL.createObjectURL(file);
+  };
+ });
+}
+function pasangUlang(judul){
+ document.querySelectorAll('#crudPage').forEach(function(e){e.remove()});
+ var side=document.querySelector('aside,nav,.sidebar,#sidebar');
+ if(!side)return;
+ side.querySelectorAll('button').forEach(function(b){
+  if(b.textContent.trim()===judul)b.click();
+ });
+}
+setInterval(pasang,500);
+})();
+</script>
