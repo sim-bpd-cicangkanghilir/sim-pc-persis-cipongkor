@@ -622,3 +622,48 @@ new MutationObserver(function(){
 }).observe(document.body,{childList:true});
 })();
 </script>
+
+<script>
+(function(){
+var alertAsli=window.alert;
+function pengaturan(){
+ var s={};try{s=JSON.parse(localStorage.getItem('pengaturanPC')||'{}')}catch(e){}
+ var w=document.createElement('div');
+ w.style.cssText='position:fixed;inset:0;background:#f4f6f4;z-index:99999999;overflow:auto;padding:16px;font-family:sans-serif';
+ var kolom=[['namaPC','Nama PC'],['ketua','Nama Ketua'],['sekretaris','Nama Sekretaris'],['bendahara','Nama Bendahara'],['alamat','Alamat Sekretariat'],['telepon','No. Telepon / WA'],['email','Email']];
+ var h='<button id="pBack" style="background:#0b6b3a;color:#fff;border:0;padding:10px 16px;border-radius:8px;font-size:15px">← Kembali</button>';
+ h+='<h2 style="color:#0b6b3a">Pengaturan</h2>';
+ kolom.forEach(function(k){
+  h+='<label style="display:block;margin:12px 0 4px;font-weight:bold;color:#123">'+k[1]+'</label>';
+  h+='<input id="p_'+k[0]+'" value="'+String(s[k[0]]||'').replace(/"/g,'&quot;')+'" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd5cb;border-radius:8px;font-size:15px">';
+ });
+ h+='<button id="pSave" style="background:#0b6b3a;color:#fff;border:0;padding:12px 20px;border-radius:8px;margin:18px 8px 0 0;font-size:15px">💾 Simpan Pengaturan</button>';
+ h+='<button id="pBackup" style="background:#c9a227;color:#fff;border:0;padding:12px 20px;border-radius:8px;margin-top:18px;font-size:15px">⬇ Cadangkan Semua Data</button>';
+ w.innerHTML=h;document.body.appendChild(w);
+ document.getElementById('pBack').onclick=function(){w.remove()};
+ document.getElementById('pSave').onclick=function(){
+  kolom.forEach(function(k){s[k[0]]=document.getElementById('p_'+k[0]).value});
+  localStorage.setItem('pengaturanPC',JSON.stringify(s));
+  alertAsli('Pengaturan tersimpan, Bapak. ✅');
+ };
+ document.getElementById('pBackup').onclick=function(){
+  var semua={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);semua[k]=localStorage.getItem(k)}
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(semua,null,2)],{type:'application/json'}));
+  a.download='cadangan-sim-pc-persis-cipongkor.json';a.click();
+ };
+}
+window.alert=function(pesan){
+ var t=String(pesan);
+ if(t.indexOf('Halaman Dashboard')===0){
+  document.querySelectorAll('#crudPage').forEach(function(e){e.remove()});
+  window.scrollTo(0,0);
+  var tutup=document.querySelector('[class*="close"],[class*="overlay"],[class*="backdrop"]');
+  if(tutup)tutup.click();
+  return;
+ }
+ if(t.indexOf('Halaman Pengaturan')===0){pengaturan();return}
+ alertAsli(pesan);
+};
+})();
+</script>
