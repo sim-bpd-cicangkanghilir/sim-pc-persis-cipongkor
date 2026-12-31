@@ -1,0 +1,15 @@
+{
+  "name": "SIM-PC PERSIS CIPONGKOR",
+  "short_name": "SIM-PC PERSIS",
+  "description": "Sistem Informasi Manajemen Pimpinan Cabang Persatuan Islam Kecamatan Cipongkor",
+  "lang": "id",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#043d2c",
+  "theme_color": "#064e3b",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
