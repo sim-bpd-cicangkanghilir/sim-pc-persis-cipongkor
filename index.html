@@ -181,3 +181,10 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}
 </script>
 </body>
 </html>
+
+<style>
+#hero{background:url(banner.jpg) center 18%/cover no-repeat;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end}
+#hero .masjid,#hero .matahari,#hero h1,#hero .sub,#hero .lokasi{display:none}
+.tombolHero{margin-top:230px}
+@media(max-width:760px){#sisi{position:static;width:auto;padding:12px}#sisi .logo{font-size:38px}#sisi .nama{margin-bottom:8px}#menu{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}#menu button{width:auto;white-space:nowrap;background:#ffffff22}#menu button.aktif{background:linear-gradient(90deg,#f9d976,#c99612)}.kaligrafi{display:none}#utama{margin-left:0;padding:10px}.bawah{grid-template-columns:1fr}#hero{min-height:230px}.tombolHero{margin-top:150px}}
+</style>
