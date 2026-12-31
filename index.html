@@ -254,3 +254,9 @@ if(h&&t){h.after(t)}
 #hero+*{color:#064e35!important}
 #hero+* button,#hero+* a{color:#064e35!important}
 </style>
+
+<script>
+document.querySelectorAll('link[rel*="icon"]').forEach(function(l){l.href='icon.png?v=2'});
+if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})})}
+if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})})}
+</script>
