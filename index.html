@@ -862,3 +862,55 @@ function buatMenu13(){
 setInterval(buatMenu13,500);
 })();
 </script>
+
+<script>
+(function(){
+function pindahkan(){
+ var menu13=document.getElementById('menu13Perzakatan');
+ if(!menu13)return;
+ menu13.onclick=null;
+ var semua=[].slice.call(document.querySelectorAll('button,a,li,div'));
+ var item=[];
+ semua.forEach(function(e){
+  if(e.children.length>2)return;
+  var t=(e.textContent||'').trim();
+  if(t==='13. Zakat'||t==='Zakat'||t==='Mustahik'||t==='Penyaluran'){
+   if(item.indexOf(e)<0)item.push(e);
+  }
+ });
+ if(!item.length)return;
+ item.forEach(function(e){
+  if(e.textContent.trim()==='13. Zakat')e.innerHTML=e.innerHTML.replace('13. Zakat','Zakat');
+  if(e.dataset.pindah13)return;
+  e.dataset.pindah13='1';
+  e.style.paddingLeft='38px';
+  e.style.color='#f3e5a1';
+ });
+ var urutan=['Zakat','Mustahik','Penyaluran'];
+ var titik=menu13;
+ urutan.forEach(function(nama){
+  item.forEach(function(e){
+   if(e.textContent.trim()===nama){
+    titik.parentNode.insertBefore(e,titik.nextSibling);
+    titik=e;
+   }
+  });
+ });
+ var terbuka=document.body.dataset.zakatTerbuka==='1';
+ item.forEach(function(e){
+  e.style.display=terbuka?'':'none';
+ });
+ if(!menu13.dataset.klik13){
+  menu13.dataset.klik13='1';
+  menu13.addEventListener('click',function(ev){
+   ev.preventDefault();
+   ev.stopPropagation();
+   document.body.dataset.zakatTerbuka=
+    document.body.dataset.zakatTerbuka==='1'?'0':'1';
+   pindahkan();
+  },true);
+ }
+}
+setInterval(pindahkan,500);
+})();
+</script>
