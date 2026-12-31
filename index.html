@@ -345,3 +345,72 @@ b.style.color=b.textContent.match(/^\d+\.|Dashboard|Pengaturan/)?'#ffffff':'#ffe
 });
 },800);
 </script>
+
+<script>
+(function(){
+var F={
+'Infak Bulanan / Iuran Wajib Anggota':['Nama Anggota','Bulan','Iuran Wajib (Rp)','Infak (Rp)','Jumlah (Rp)'],
+'Daftar Anggota':['Nama','No. Anggota','PJ / Ranting','No. HP','Keterangan'],
+'Pimpinan Ranting':['Nama Ranting','Ketua','Sekretaris','Bendahara','Jumlah Anggota'],
+'PJ':['Nama PJ','Ketua PJ','Alamat','Jumlah Anggota','Keterangan'],
+'Tasykil PC':['Nama','Jabatan','Bidang','No. HP','Keterangan'],
+'Bagan Kepengurusan':['Nama','Jabatan','Bidang','Keterangan'],
+'Arsip':['Nama Dokumen','Tanggal','Jenis','Keterangan'],
+'Surat Masuk Keluar':['Tanggal','Nomor Surat','Perihal','Dari / Kepada','Masuk / Keluar'],
+'Notulen':['Tanggal','Rapat','Hasil Keputusan','Keterangan'],
+'Agenda':['Tanggal','Kegiatan','Tempat','Penanggung Jawab'],
+'Keuangan':['Tanggal','Uraian','Masuk (Rp)','Keluar (Rp)','Keterangan']};
+var DEF=['Nama / Judul','Tanggal','Tempat / Keterangan','Penanggung Jawab','Keterangan'];
+function key(n){return 'crud_'+n}
+function load(n){try{return JSON.parse(localStorage.getItem(key(n))||'[]')}catch(e){return[]}}
+function save(n,d){localStorage.setItem(key(n),JSON.stringify(d))}
+function page(n){
+ var f=F[n]||DEF, d=load(n);
+ if(!d.length)d=[f.map(function(){return''})];
+ var old=document.getElementById('crudPage');if(old)old.remove();
+ var w=document.createElement('div');w.id='crudPage';
+ w.style.cssText='position:fixed;inset:0;background:#f4f6f4;z-index:99999;overflow:auto;padding:16px;font-family:sans-serif';
+ var h='<button id="crudBack" style="background:#0b6b3a;color:#fff;border:0;padding:10px 16px;border-radius:8px;font-size:15px">← Kembali</button>';
+ h+='<h2 style="color:#0b6b3a">'+n+'</h2>';
+ h+='<p style="color:#555">Langsung ketik di kolomnya, tersimpan sendiri.</p>';
+ h+='<button id="crudAdd" style="background:#c9a227;color:#fff;border:0;padding:10px 16px;border-radius:8px;margin-bottom:12px;font-size:15px">+ Tambah Baris</button>';
+ h+='<div style="overflow:auto;background:#fff;border-radius:10px"><table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse;width:100%">';
+ h+='<tr style="background:#0b6b3a;color:#fff"><th>No</th>'+f.map(function(x){return'<th>'+x+'</th>'}).join('')+'<th>Aksi</th></tr>';
+ d.forEach(function(r,i){
+  h+='<tr><td>'+(i+1)+'</td>';
+  f.forEach(function(x,j){
+   var ro=(n.indexOf('Infak')===0&&j===4)?'readonly':'';
+   var val=(n.indexOf('Infak')===0&&j===4)?((+String(r[2]).replace(/\D/g,'')||0)+(+String(r[3]).replace(/\D/g,'')||0)):(r[j]||'');
+   h+='<td><input data-i="'+i+'" data-j="'+j+'" value="'+String(val).replace(/"/g,'&quot;')+'" '+ro+' style="width:130px;border:1px solid #cbd5cb;border-radius:6px;padding:8px;font-size:14px"></td>';
+  });
+  h+='<td style="white-space:nowrap"><button class="crudDel" data-i="'+i+'" style="background:#b3261e;color:#fff;border:0;padding:8px 12px;border-radius:6px">Hapus</button></td></tr>';
+ });
+ h+='</table></div>';
+ w.innerHTML=h;document.body.appendChild(w);
+ document.getElementById('crudBack').onclick=function(){w.remove()};
+ document.getElementById('crudAdd').onclick=function(){d.push(f.map(function(){return''}));save(n,d);page(n)};
+ w.querySelectorAll('input').forEach(function(inp){
+  inp.oninput=function(){d[+inp.dataset.i][+inp.dataset.j]=inp.value;save(n,d);
+   if(n.indexOf('Infak')===0){var r=d[+inp.dataset.i];var jml=w.querySelector('input[data-i="'+inp.dataset.i+'"][data-j="4"]');if(jml)jml.value=(+String(r[2]).replace(/\D/g,'')||0)+(+String(r[3]).replace(/\D/g,'')||0)}};
+ });
+ w.querySelectorAll('.crudDel').forEach(function(b){
+  b.onclick=function(){if(confirm('Hapus baris ini, Bapak?')){d.splice(+b.dataset.i,1);save(n,d);page(n)}};
+ });
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ var side=document.querySelector('aside,nav,.sidebar,#sidebar');
+ if(!side||!side.contains(b))return;
+ var t=b.textContent.trim();
+ if(/^\d+\./.test(t)||t==='Dashboard'||t==='Pengaturan')return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ page(t);
+},true);
+setInterval(function(){
+ var side=document.querySelector('aside,nav,.sidebar,#sidebar');if(!side)return;
+ side.querySelectorAll('button').forEach(function(b){
+  b.style.setProperty('color',/^\d+\.|Dashboard|Pengaturan/.test(b.textContent.trim())?'#ffffff':'#ffe9a8','important');
+ });
+},600);
+})();
+</script>
