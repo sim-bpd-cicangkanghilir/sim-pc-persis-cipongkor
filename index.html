@@ -188,3 +188,15 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}
 .tombolHero{margin-top:230px}
 @media(max-width:760px){#sisi{position:static;width:auto;padding:12px}#sisi .logo{font-size:38px}#sisi .nama{margin-bottom:8px}#menu{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}#menu button{width:auto;white-space:nowrap;background:#ffffff22}#menu button.aktif{background:linear-gradient(90deg,#f9d976,#c99612)}.kaligrafi{display:none}#utama{margin-left:0;padding:10px}.bawah{grid-template-columns:1fr}#hero{min-height:230px}.tombolHero{margin-top:150px}}
 </style>
+
+
+<style>
+#hero{min-height:215px;background-size:contain;background-position:center;background-color:#064e35}
+.tombolHero{margin-top:165px}
+#sisi .logo{font-size:0;width:92px;height:92px;margin:0 auto 8px;background:url(logo.jpg) center/cover no-repeat;border-radius:18px;border:2px solid #d4af37}
+@media(max-width:760px){#hero{min-height:175px}.tombolHero{margin-top:125px}#sisi .logo{width:56px;height:56px}}
+</style>
+<script>
+var ikon=document.createElement('link');ikon.rel='icon';ikon.type='image/jpeg';ikon.href='logo.jpg';document.head.appendChild(ikon);
+var ikon2=document.createElement('link');ikon2.rel='apple-touch-icon';ikon2.href='logo.jpg';document.head.appendChild(ikon2);
+</script>
