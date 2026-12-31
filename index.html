@@ -914,3 +914,14 @@ function pindahkan(){
 setInterval(pindahkan,500);
 })();
 </script>
+
+<script>
+setInterval(function(){
+ var kotak=document.getElementById('totalBendahara');
+ if(!kotak)return;
+ kotak.querySelectorAll('div').forEach(function(d){
+  var t=d.textContent.trim();
+  if(/^Total (Jenis|Nama|Keterangan|Alamat|Tanggal)/.test(t))d.remove();
+ });
+},500);
+</script>
