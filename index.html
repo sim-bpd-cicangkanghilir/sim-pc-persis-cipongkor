@@ -5,31 +5,46 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SIM-PC PERSIS CIPONGKOR</title>
 <style>
+*{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#eef5f0;color:#173}
-header{background:linear-gradient(135deg,#064e3b,#0a7a55);color:#fff;padding:18px;text-align:center;position:relative}
-.kiri{position:absolute;left:14px;top:10px;font-size:44px}
-.kanan{position:absolute;right:14px;top:8px;font-size:44px;color:#ffd83d;text-shadow:2px 2px 0 #0a7a55}
-h1{margin:4px 60px;font-size:clamp(24px,5vw,44px);color:#fff;text-shadow:2px 2px 0 #b8860b,4px 4px 6px #0008}
-.sub{color:#ffe9a8;font-weight:bold}
+header{background:linear-gradient(135deg,#064e3b,#0a7a55);color:#fff;padding:16px;text-align:center;position:relative}
+.kiri{position:absolute;left:14px;top:12px;font-size:42px}
+.kanan{position:absolute;right:14px;top:10px;font-size:42px;color:#ffd83d;text-shadow:2px 2px 0 #0a7a55}
+h1{margin:2px 58px;font-size:clamp(23px,5vw,42px);color:#fff;text-shadow:2px 2px 0 #b8860b,4px 4px 6px #0008}
+.sub{color:#ffe9a8;font-weight:bold;font-size:14px}
 #tgl{font-size:13px;margin-top:6px}
-nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:#fff;position:sticky;top:0;box-shadow:0 2px 6px #0002}
-nav button{border:0;background:#e3f2e8;padding:9px 12px;border-radius:20px;cursor:pointer;font-weight:bold;color:#064e3b}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 6px #0002}
+nav button{border:0;background:#e3f2e8;padding:8px 11px;border-radius:20px;cursor:pointer;font-weight:bold;color:#064e3b;font-size:13px}
 nav button.aktif{background:#0a7a55;color:#fff}
 main{padding:14px;max-width:1150px;margin:auto}
 .kartu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.kotak{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 8px #0002;text-align:center}
-.kotak b{font-size:30px;color:#0a7a55;display:block}
+.kotak{border-radius:16px;padding:16px;color:#fff;box-shadow:0 3px 9px #0003;text-align:center}
+.kotak .ikon{font-size:34px}
+.kotak b{font-size:30px;display:block;margin:4px 0}
+.hijau{background:linear-gradient(135deg,#0a7a55,#35b57f)}
+.biru{background:linear-gradient(135deg,#1565c0,#42a5f5)}
+.ungu{background:linear-gradient(135deg,#6a1b9a,#ab47bc)}
+.oranye{background:linear-gradient(135deg,#e65100,#fb8c00)}
+.merah{background:linear-gradient(135deg,#b71c1c,#ef5350)}
+.emas{background:linear-gradient(135deg,#8d6e00,#f9a825)}
+.panel{background:#fff;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 8px #0002}
+.agenda{display:flex;gap:12px;align-items:center;border-bottom:1px solid #e0eee5;padding:10px 2px}
+.tglbox{background:#e3f2e8;border-radius:12px;padding:8px 10px;text-align:center;min-width:64px;color:#064e3b}
+.tglbox b{font-size:22px;display:block}
+.menuGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.menuGrid button{background:#fff;border:1px solid #d7ead e;border:1px solid #d7eade;border-radius:16px;padding:16px 8px;cursor:pointer;font-weight:bold;color:#064e3b;box-shadow:0 2px 6px #0001}
+.menuGrid .ikon{font-size:34px;display:block;margin-bottom:6px}
 table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
 th,td{border:1px solid #cfe3d6;padding:7px;text-align:left;vertical-align:top}
 th{background:#064e3b;color:#fff}
-input{width:100%;box-sizing:border-box;padding:8px;border:1px solid #bcd;border-radius:8px;margin:3px 0}
-.form{background:#fff;padding:14px;border-radius:14px;margin:12px 0;box-shadow:0 2px 8px #0002}
+input{width:100%;padding:8px;border:1px solid #bcd;border-radius:8px;margin:3px 0}
+.form{background:#fff;padding:14px;border-radius:16px;margin:12px 0;box-shadow:0 2px 8px #0002}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
 .btn{background:#0a7a55;color:#fff;border:0;padding:10px 18px;border-radius:10px;cursor:pointer;font-weight:bold}
 .hapus{background:#c0392b;color:#fff;border:0;border-radius:8px;padding:5px 9px;cursor:pointer}
 .gulir{overflow-x:auto;border-radius:12px}
 footer{text-align:center;padding:18px;color:#567;font-size:13px}
-@media print{nav,.form,.hapus{display:none}}
+@media print{nav,.form,.hapus,.menuGrid{display:none}}
 </style>
 </head>
 <body>
@@ -41,7 +56,7 @@ footer{text-align:center;padding:18px;color:#567;font-size:13px}
 </header>
 <nav id="menu"></nav>
 <main id="isi"></main>
-<footer>SIM-PC PERSIS Cipongkor - Data tersimpan di perangkat ini - Cadangkan berkala</footer>
+<footer>SIM-PC PERSIS Cipongkor © 2026 - Data tersimpan di perangkat ini - Cadangkan berkala</footer>
 <script>
 var MODUL={
 "Dashboard":null,
@@ -61,7 +76,8 @@ var MODUL={
 "Wakaf dan Aset":["Nama Aset","Jenis","Kampung/Desa","Luas/Jumlah","No Sertifikat","Atas Nama","Penanggung Jawab","Kondisi","Keterangan"],
 "Surat dan Arsip":["Tanggal","Nomor Surat","Perihal","Dari/Kepada","Jenis","Tempat Simpan","Keterangan"]
 };
-document.getElementById("tgl").textContent=new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+var IKON={"Dashboard":"🏠","Tasykil PC":"👥","Bidang Garapan":"🧩","PJ":"🏡","PR":"🏘️","Bagian Otonom":"🌿","Anggota":"🪪","Keuangan":"💰","Masjid":"🕌","Ustadz":"🎙️","Jadwal Jumat":"🗓️","Pengajian Mingguan":"📖","Pengajian Bulanan":"📚","Tabligh Akbar":"📢","Wakaf dan Aset":"🏛️","Surat dan Arsip":"✉️"};
+document.getElementById("tgl").textContent="📅 "+new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+"   🔔";
 var db=null;
 try{db=JSON.parse(localStorage.getItem("simpc"))}catch(e){}
 if(!db){db={};for(var k in MODUL)db[k]=[];
@@ -73,24 +89,33 @@ simpan();}
 function simpan(){localStorage.setItem("simpc",JSON.stringify(db))}
 var aktif="Dashboard";
 function menu(){var h="";for(var k in MODUL){h+='<button class="'+(k==aktif?"aktif":"")+'" onclick="buka(this.textContent)">'+k+"</button>"}document.getElementById("menu").innerHTML=h}
-function buka(k){aktif=k;menu();tampil()}
+function buka(k){aktif=k;menu();tampil();window.scrollTo(0,0)}
 function angka(v){return parseInt(String(v).replace(/[^0-9]/g,""))||0}
 function tampil(){
 var isi=document.getElementById("isi");
 if(aktif=="Dashboard"){
 var saldo=0;db["Keuangan"].forEach(function(r){saldo+=angka(r[3])-angka(r[4])});
-isi.innerHTML='<div class="kartu">'
-+'<div class="kotak"><b>'+db["Anggota"].length+'</b>Anggota</div>'
-+'<div class="kotak"><b>'+db["PJ"].length+'</b>PJ</div>'
-+'<div class="kotak"><b>'+db["PR"].length+'</b>PR</div>'
-+'<div class="kotak"><b>'+db["Masjid"].length+'</b>Masjid</div>'
-+'<div class="kotak"><b>'+db["Ustadz"].length+'</b>Ustadz</div>'
-+'<div class="kotak"><b>Rp '+saldo.toLocaleString("id-ID")+'</b>Saldo Kas</div></div>'
-+'<div class="form"><h3>Selamat datang</h3><p>Pilih menu di atas untuk mengisi data. Kolom ustadz, masjid, PJ, dan PR bisa ditambah tanpa batas. Jadwal Jumat dilengkapi khotib cadangan dan baris penyesuaian.</p>'
-+'<button class="btn" onclick="cadang()">Unduh Cadangan Data</button> '
-+'<button class="btn" onclick="window.print()">Cetak Halaman Ini</button></div>';
-return;}
-var kolom=MODUL[aktif],data=db[aktif],h="<h2>"+aktif+"</h2>";
+var h='<div class="kartu">'
++'<div class="kotak hijau"><div class="ikon">🪪</div><b>'+db["Anggota"].length+'</b>Anggota</div>'
++'<div class="kotak biru"><div class="ikon">🏡</div><b>'+db["PJ"].length+'</b>PJ</div>'
++'<div class="kotak ungu"><div class="ikon">🏘️</div><b>'+db["PR"].length+'</b>PR</div>'
++'<div class="kotak oranye"><div class="ikon">🕌</div><b>'+db["Masjid"].length+'</b>Masjid</div>'
++'<div class="kotak merah"><div class="ikon">🎙️</div><b>'+db["Ustadz"].length+'</b>Ustadz</div>'
++'<div class="kotak emas"><div class="ikon">💰</div><b>Rp '+saldo.toLocaleString("id-ID")+'</b>Saldo Kas</div></div>';
+h+='<div class="panel"><h3>📌 Agenda Terdekat</h3>';
+var agenda=[];
+db["Jadwal Jumat"].slice(-3).forEach(function(r){agenda.push(["JUM",r[2]||"-","Khutbah Jumat - "+(r[0]||""),"Khotib: "+(r[3]||"-")+" | Cadangan: "+(r[4]||"-")])});
+db["Tabligh Akbar"].slice(-3).forEach(function(r){agenda.push(["TAB",r[1]||"-",r[0]||"Tabligh Akbar",(r[3]||"")+" | Ustadz: "+(r[4]||"-")+" | "+(r[7]||"")])});
+db["Pengajian Mingguan"].slice(-3).forEach(function(r){agenda.push([r[1]||"-",r[2]||"-",r[0]||"Pengajian Mingguan",(r[4]||"")+" | Mubalig: "+(r[5]||"-")])});
+if(agenda.length==0)h+="<p>Belum ada agenda. Isi Jadwal Jumat, Pengajian, atau Tabligh Akbar, nanti tampil di sini.</p>";
+agenda.forEach(function(a){h+='<div class="agenda"><div class="tglbox"><b>'+a[0]+'</b>'+a[1]+'</div><div><b>'+a[2]+'</b><br><small>'+a[3]+"</small></div></div>"});
+h+="</div>";
+h+='<div class="panel"><h3>🧭 Menu Utama</h3><div class="menuGrid">';
+for(var k in MODUL){if(k!="Dashboard")h+='<button onclick="buka(\''+k+'\')"><span class="ikon">'+IKON[k]+"</span>"+k+"</button>"}
+h+="</div></div>";
+h+='<div class="panel"><button class="btn" onclick="cadang()">⬇️ Unduh Cadangan Data</button> <button class="btn" onclick="window.print()">🖨️ Cetak Dashboard</button></div>';
+isi.innerHTML=h;return;}
+var kolom=MODUL[aktif],data=db[aktif],h="<h2>"+IKON[aktif]+" "+aktif+"</h2>";
 h+='<div class="form"><h3>Tambah Data</h3><div class="grid">';
 kolom.forEach(function(c,i){h+="<label>"+c+'<input id="f'+i+'" placeholder="'+c+'"></label>'});
 h+='</div><br><button class="btn" onclick="tambah()">Simpan</button></div>';
@@ -99,7 +124,7 @@ kolom.forEach(function(c){h+="<th>"+c+"</th>"});
 h+="<th>Aksi</th></tr>";
 if(data.length==0)h+='<tr><td colspan="'+(kolom.length+2)+'">Belum ada data, silakan isi formulir di atas.</td></tr>';
 data.forEach(function(r,i){h+="<tr><td>"+(i+1)+"</td>";r.forEach(function(v){h+="<td>"+(v||"")+"</td>"});h+='<td><button class="hapus" onclick="hapus('+i+')">Hapus</button></td></tr>'});
-h+='</table></div><br><button class="btn" onclick="window.print()">Cetak Tabel Ini</button>';
+h+='</table></div><br><button class="btn" onclick="window.print()">🖨️ Cetak Tabel Ini</button>';
 isi.innerHTML=h;
 }
 function tambah(){
@@ -120,5 +145,4 @@ a.download="cadangan-sim-pc-persis-cipongkor.json";a.click();
 menu();tampil();
 </script>
 </body>
-  </html>
 </html>
