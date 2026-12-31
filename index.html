@@ -942,3 +942,26 @@ Object.defineProperty(Element.prototype,'innerHTML',{
 });
 })();
 </script>
+
+<script>
+setInterval(function(){
+ var asli=document.getElementById('totalBendahara');
+ if(!asli)return;
+ asli.style.display='none';
+ var tenang=document.getElementById('totalTenang');
+ if(!tenang){
+  tenang=document.createElement('div');
+  tenang.id='totalTenang';
+  tenang.style.cssText='background:#eef6f0;border:2px solid #c9a227;border-radius:12px;padding:14px 16px;margin:16px 0;font-family:sans-serif;color:#123';
+  asli.parentNode.insertBefore(tenang,asli.nextSibling);
+ }
+ var salinan=document.createElement('div');
+ salinan.innerHTML=asli.innerHTML;
+ salinan.querySelectorAll('div').forEach(function(d){
+  if(/^Total (Jenis|Nama|Keterangan|Alamat|Tanggal)/.test(d.textContent.trim()))d.remove();
+ });
+ if(tenang.innerHTML!==salinan.innerHTML){
+  tenang.innerHTML=salinan.innerHTML;
+ }
+},300);
+</script>
