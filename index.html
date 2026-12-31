@@ -925,3 +925,20 @@ setInterval(function(){
  });
 },500);
 </script>
+
+<script>
+(function(){
+var asli=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
+Object.defineProperty(Element.prototype,'innerHTML',{
+ get:function(){return asli.get.call(this)},
+ set:function(v){
+  if(this.id==='totalBendahara'){
+   v=String(v).replace(/<div[^>]*><span>Total (Jenis|Nama|Keterangan|Alamat|Tanggal)[^<]*<\/span>.*?<\/div>/g,'');
+   if(asli.get.call(this)===v)return;
+  }
+  asli.set.call(this,v);
+ },
+ configurable:true
+});
+})();
+</script>
